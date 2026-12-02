@@ -1,0 +1,92 @@
+import { Component, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzCascaderModule, NzCascaderOption } from 'ng-zorro-antd/cascader';
+
+const options: NzCascaderOption[] = [
+  {
+    value: 'zhejiang',
+    label: 'Zhejiang',
+    children: [
+      {
+        value: 'hangzhou',
+        label: 'Hangzhou',
+        children: [
+          {
+            value: 'xihu',
+            label: 'West Lake',
+            isLeaf: true
+          }
+        ]
+      },
+      {
+        value: 'ningbo',
+        label: 'Ningbo',
+        isLeaf: true
+      }
+    ]
+  },
+  {
+    value: 'jiangsu',
+    label: 'Jiangsu',
+    children: [
+      {
+        value: 'nanjing',
+        label: 'Nanjing',
+        children: [
+          {
+            value: 'zhonghuamen',
+            label: 'Zhong Hua Men',
+            isLeaf: true
+          }
+        ]
+      }
+    ]
+  }
+];
+
+@Component({
+  selector: 'nz-demo-cascader-reactive-form',
+  imports: [ReactiveFormsModule, NzButtonModule, NzCascaderModule],
+  template: `
+    <form [formGroup]="form" novalidate>
+      <nz-cascader [nzOptions]="nzOptions" formControlName="name" />
+    </form>
+    <br />
+    <button nz-button (click)="reset()">Reset</button>
+    <button nz-button (click)="submit()">Submit</button>
+  `,
+  styles: `
+    button {
+      margin-right: 8px;
+    }
+  `
+})
+export class NzDemoCascaderReactiveFormComponent {
+  private fb = inject(FormBuilder);
+  form = this.fb.group({
+    name: this.fb.control<string[] | null>(null, Validators.required)
+  });
+  readonly nzOptions: NzCascaderOption[] = options;
+
+  constructor() {
+    this.form.controls.name.valueChanges.pipe(takeUntilDestroyed()).subscribe(data => {
+      this.onChanges(data);
+    });
+  }
+
+  reset(): void {
+    this.form.reset();
+    console.log(this.form.value);
+  }
+
+  submit(): void {
+    console.log(this.form.value);
+  }
+
+  onChanges(values: string[] | null): void {
+    console.log(values);
+  }
+}

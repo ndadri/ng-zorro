@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../release",
+    "alwaysStrict": true,
+    "declaration": true,
+    "inlineSources": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "strictFunctionTypes": true,
+    "stripInternal": true
+  },
+  "angularCompilerOptions": {
+    "strictInputAccessModifiers": true,
+    "skipTemplateCodegen": true,
+    "strictMetadataEmit": true,
+    "enableResourceInlining": true,
+    "fullTemplateTypeCheck": true,
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}
